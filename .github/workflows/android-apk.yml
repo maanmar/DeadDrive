@@ -77,6 +77,12 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOF
+          cp ~/.config/godot/editor_settings-4.6.tres ~/.config/godot/editor_settings-4.tres
+          echo "=== editor_settings-4.6.tres ==="
+          cat ~/.config/godot/editor_settings-4.6.tres
+          echo "=== templates ==="
+          ls -lh ~/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}/
+          cat ~/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}/version.txt || true
 
           # Ensure apksigner/zipalign/aapt2 are reachable for diagnostics
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$KEYSTORE" >> "$GITHUB_ENV"
@@ -89,7 +95,7 @@ jobs:
 
       - name: Export Dead Drive Android APK
         run: |
-          $HOME/godot/godot --headless --path . --export-debug "Android" build/DeadDrive.apk
+          $HOME/godot/godot --headless --verbose --path . --export-debug "Android" build/DeadDrive.apk
           ls -lh build/DeadDrive.apk
 
       - name: Upload Dead Drive APK

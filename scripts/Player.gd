@@ -314,8 +314,8 @@ func start_reload() -> void:
 	reload_state_changed.emit(true)
 
 func _finish_reload() -> void:
-	var needed := max_ammo - ammo
-	var loaded := min(needed, reserve_ammo)
+	var needed: int = max_ammo - ammo
+	var loaded: int = mini(needed, reserve_ammo)
 	ammo += loaded
 	reserve_ammo -= loaded
 	is_reloading = false

@@ -112,7 +112,7 @@ func set_facing_angle(angle_rad: float) -> void:
 
 func set_damage_state(state: int) -> void:
 	## state: 0=pristine, 1=scratched, 2=damaged, 3=critical
-	var idx := clamp(state, 0, DAMAGE_TINTS.size() - 1)
+	var idx: int = clampi(state, 0, DAMAGE_TINTS.size() - 1)
 	var tint := DAMAGE_TINTS[idx]
 	_tint_all(_pivot, tint)
 

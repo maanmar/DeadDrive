@@ -89,7 +89,7 @@ func set_facing_angle(angle_rad: float) -> void:
 		_pivot.rotation.y = -angle_rad - PI * 0.5
 
 func set_damage_tint(state: int) -> void:
-	var idx := clamp(state, 0, DAMAGE_TINTS.size() - 1)
+	var idx: int = clampi(state, 0, DAMAGE_TINTS.size() - 1)
 	_tint_all(_pivot, DAMAGE_TINTS[idx])
 
 func _tint_all(node: Node, col: Color) -> void:
