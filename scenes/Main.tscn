@@ -177,6 +177,7 @@ modulate = Color(1, 1, 1, 0)
 [node name="TouchControls" parent="." instance=ExtResource("6")]
 
 [node name="PauseScreen" type="CanvasLayer" parent="."]
+process_mode = 3
 layer = 25
 visible = false
 
@@ -255,6 +256,6 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(220, 55)
 text = "TRY AGAIN"
 
-[connection signal="pressed" from="GameOverScreen/VBox/RestartBtn" to="Main" method="_on_restart_pressed"]
-[connection signal="pressed" from="PauseScreen/VBox/ResumeBtn" to="Main" method="_on_resume_pressed"]
-[connection signal="pressed" from="PauseScreen/VBox/RestartBtn2" to="Main" method="_on_restart_pressed"]
+[connection signal="pressed" from="GameOverScreen/VBox/RestartBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="PauseScreen/VBox/ResumeBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseScreen/VBox/RestartBtn2" to="." method="_on_restart_pressed"]
