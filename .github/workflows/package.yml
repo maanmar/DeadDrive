@@ -1,0 +1,46 @@
+name: Validate & Package Dead Drive
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify all res:// asset references
+        run: |
+          python3 -c '
+          import os, re, sys
+          missing = []
+          checked = 0
+          for root, _, files in os.walk("."):
+              if ".git" in root: continue
+              for f in files:
+                  if not f.endswith((".gd", ".tscn", ".godot")): continue
+                  txt = open(os.path.join(root, f), encoding="utf-8", errors="ignore").read()
+                  for m in re.findall(r"res://([A-Za-z0-9_./-]+)", txt):
+                      if m.endswith("/"): continue
+                      checked += 1
+                      if not os.path.exists(m):
+                          missing.append((f, "res://" + m))
+          print(f"Checked {checked} res:// references.")
+          if missing:
+              print("MISSING:", missing)
+              sys.exit(1)
+          '
+
+      - name: Zip Godot Project
+        run: |
+          zip -rq DeadDrive-Godot4-Upgraded.zip . -x ".git/*" ".github/*"
+
+      - name: Upload Dead Drive Project Zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeadDrive-Godot4-Project
+          path: DeadDrive-Godot4-Upgraded.zip

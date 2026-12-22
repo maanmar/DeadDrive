@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://pickup"]
+
+[ext_resource type="Script" path="res://scripts/Pickup.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 20.0
+
+[node name="Pickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -16.0
+offset_top = -28.0
+offset_right = 32.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 10
+text = "AMMO"
+
+[node name="Glow" type="PointLight2D" parent="."]
+energy = 0.6
+shadow_enabled = false
